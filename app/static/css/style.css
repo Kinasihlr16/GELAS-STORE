@@ -1,0 +1,127 @@
+*{
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+
+/* Responsif */
+@media (max-width: 1075px) {
+    .nav-link {
+    margin-right: 0;
+    padding: 10px;
+    text-align: center; 
+}
+
+    form[role="search"] {
+    margin-top: 10px;
+    }
+}
+
+/* END OF BAGIAN NAVBAR */
+
+.judul{
+    align-content: center;
+}
+
+.btn-primary{
+    border-color: antiquewhite;
+}
+
+.btn-cart{
+    background-color: white;
+    color: black;
+    border-radius: 8%;
+}
+
+.slideshow-container{
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+}
+
+.slideshow-container img{
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    margin: 60px 0;
+}
+
+.mySlides {
+    display: none;
+}
+
+.prev, .next{
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.next{
+    right: 0;
+    border-radius: 0, 3px, 3px, 0;
+}
+
+.fade-slide {
+    animation: fadeEffect 1s;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.4 }
+    to { opacity: 1 }
+}
+
+/* BTN FAVORITE */
+.favorite-card {
+    padding: 10px;
+}
+
+
+/* FOOTER */
+.footer {
+    background-color: #fff;
+}
+
+.footer-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-links li {
+    margin-bottom: 6px;
+}
+
+.footer-links a {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer i {
+    color: #000;
+}
+
+.section h2 {
+        letter-spacing: 0.5px;
+    }
+
+.card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s ease;
+    }

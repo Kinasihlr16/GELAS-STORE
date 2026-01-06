@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4 mt-8">
+    <div class="col-md-5">
+    <div class="card border-0 shadow-sm">
+        <img src="{{ product.image }}" class="img-fluid" style="max-height:350px; object-fit:contain;">
+    </div>
+    </div>
+
+    <div class="col-md-7">
+    <h3 class="fw-bold mt-4">{{ product.title }}</h3>
+    <h4 class="text-success">$ {{ product.price }}</h4>
+
+    <p class="text-muted">{{ product.description }}</p>
+
+    <p><strong>Kategori:</strong> {{ product.category }}</p>
+
+    {% if product.rating %}
+    <p>
+        <strong>Rating:</strong>
+        {{ product.rating.rate }} ⭐ ({{ product.rating.count }} review)
+    </p>
+    {% endif %}
+
+    <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+        class="btn btn-success mb-3">
+        Add to Shopping Cart
+    </a>
+    <a href="{{ url_for('add_to_favorite', product_id=product.id) }}" 
+    class="btn btn-danger mb-3">
+        Add to Favorites
+    </a>
+
+
+    <a href="/" class="btn btn-sm btn-outline-dark w-100 mt-auto">Purchase Now</a>
+    </div>
+
+  <!-- PRODUK SERUPA -->
+  <h4 class="fw-bold mb-3">Other Products</h4>
+
+  <div class="row g-4">
+    {% for p in related_products %}
+    <div class="col-md-3 col-sm-3">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ p.image }}"
+            class="card-img-top"
+            style="height:180px; object-fit:contain;">
+
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title">
+            {{ p.title[:40] }}...
+          </h6>
+
+          <p class="text-success fw-semibold">
+            $ {{ p.price }}
+          </p>
+
+          <a href="/product/{{ p.id }}"
+            class="btn btn-sm btn-outline-dark w-100 mt-auto custom-btn">
+            View Product Details
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+
+<div class="text-center mt-4">
+  <a href="/" class="btn btn-sm btn-outline-dark w-100 mt-auto">
+    Return to Homepage
+  </a>
+</div>
+</div>
+{% endblock %}

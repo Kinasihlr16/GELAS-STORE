@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>App Store</title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <!-- CSS KITA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- FONT POPPINS -->
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    </style>
+
+    <!-- LINK BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top flex-column p-0">
+
+    <!-- ===== LAYER ATAS : CART & FAVORITE ===== -->
+    <div class="w-100 border-bottom">
+        <div class="container d-flex justify-content-end py-3">
+            <a class="navbar-brand fw-bold me-auto" href="#">GELA'S STORE</a>
+
+    <form class="d-flex me-auto" action="{{ url_for('search') }}" method="get">
+    <input 
+        class="form-control me-2" 
+        type="search" 
+        name="q" 
+        placeholder="Search products..." 
+        aria-label="Search"
+        value="{{ request.args.get('q', '') }}"
+    >
+    <button class="btn btn-outline-primary" type="submit">
+        <i class="bi bi-search"></i>
+    </button>
+</form>
+
+            <!-- Favorite -->
+            <a href="{{ url_for('favorites') }}" 
+                class="btn btn-outline-danger position-relative me-4">
+                ❤️ Favorites
+                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+                    {{ session.get('favorites')|length if session.get('favorites') else 0 }}
+                </span>
+            </a>
+
+            <!-- Cart -->
+            <a href="{{ url_for('cart') }}" 
+                class="btn btn-outline-dark position-relative">
+                🛒 Cart
+                <span class="badge bg-dark position-absolute top-0 start-100 translate-middle">
+                    {{ session.get('cart', [])|length }}
+                </span>
+            </a>
+
+        </div>
+    </div>
+
+
+
+    <!-- ===== LAYER BAWAH : MENU NAVBAR ===== -->
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">ABOUT US</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</nav>
+
+
+
+
+
+<div class="container mt-5 pt-5">
+    {% block content %}{% endblock %}
+</div>
+
+<footer class="footer mt-5 pt-5 border-top">
+
+    <!-- ===== TOP FOOTER ===== -->
+    <div class="container">
+        <div class="row gy-4">
+
+            <!-- JOIN TENANT -->
+            <div class="col-md-3">
+                <h6 class="footer-title">BECOME A PATNER</h6>
+                <a href="#" class="btn btn-danger btn-sm mt-2">Join Now!</a>
+            </div>
+
+            <!-- HELP -->
+            <div class="col-md-3">
+                <h6 class="footer-title">NEED HELP?</h6>
+                <p class="small mb-1">Monday – Friday: 08.00 – 20.00 WIB</p>
+                <p class="small mb-1">Saturday – Sunday: 11.00 – 20.00 WIB</p>
+                <p class="small mb-2">South Jakarta, Indonesia</p>
+                <a href="https://web.whatsapp.com/" class="btn btn-outline-dark btn-sm">WHATSAPP</a>
+            </div>
+
+            <!-- EXPLORE -->
+            <div class="col-md-3">
+                <h6 class="footer-title">EXPLORE</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Policies</a></li>
+                    <li><a href="#">Term & Conditions</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="col-md-3">
+                <h6 class="footer-title">STAY CONNECTED</h6>
+                <div class="d-flex gap-3 fs-5">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== PAYMENT & SHIPPING ===== -->
+    <div class="container mt-5 pt-4 border-top text-center">
+        <h6 class="footer-title mb-3">PAYMENT & SHIPPING SERVICES</h6>
+
+        <div class="d-flex justify-content-center flex-wrap gap-3 mb-3">
+            <img src="https://cdn.simpleicons.org/visa" height="30">
+            <img src="https://cdn.simpleicons.org/mastercard" height="30">
+            <img src="https://cdn.simpleicons.org/paypal" height="30">
+            <img src="/static/assets/dana.webp" height="30">       
+            <img src="/static/assets/ovo.webp" height="30">       
+            <img src="/static/assets/bca.svg" height="30">       
+            <img src="/static/assets/mandiri.webp" height="30">       
+            <img src="/static/assets/qris.webp" height="30">       
+            <img src="/static/assets/shopee.webp" height="30">       
+            
+        </div>
+
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <img src="/static/assets/deliveree.webp" height="30">
+            <img src="/static/assets/gosend.webp" height="30">
+            <img src="/static/assets/sicepat.webp" height="30">
+            <img src="/static/assets/ninja.webp" height="30">
+            <img src="/static/assets/jne.webp" height="30">
+            <img src="/static/assets/grab.webp" height="30">
+        </div>
+    </div>
+
+    <!-- ===== COPYRIGHT ===== -->
+    <div class="text-center py-3 mt-4 border-top small">
+        © 2026 <strong>Gela's Store</strong>. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+
+<!-- SLIDE FADE  -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let slideIndex = 1;
+    const slides = document.querySelectorAll(".mySlides");
+    let autoSlide;
+
+    if (slides.length === 0) {
+        console.log("Slide tidak ditemukan");
+        return;
+    }
+
+    function showSlides(n) {
+        if (n > slides.length) slideIndex = 1;
+        if (n < 1) slideIndex = slides.length;
+
+        slides.forEach(slide => slide.style.display = "none");
+        slides[slideIndex - 1].style.display = "block";
+    }
+
+    window.plusslides = function(n) {
+        showSlides(slideIndex += n);
+        resetAutoSlide();
+    }
+
+    function startAutoSlide() {
+        autoSlide = setInterval(() => {
+            showSlides(slideIndex += 1);
+        }, 3000); // 3 detik
+    }
+
+    function resetAutoSlide() {
+        clearInterval(autoSlide);
+        startAutoSlide();
+    }
+
+    showSlides(slideIndex);
+    startAutoSlide();
+});
+</script>
+
+<!-- SLIDE FAVORITE -->
+</body>
+</html>

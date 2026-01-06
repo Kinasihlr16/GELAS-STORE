@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="slideshow-container">
+        <div class="mySlides fade-slides" style="display:block">
+            <img src="{{ url_for('static', filename='assets/pic1.png') }}">
+        </div>
+        <div class="mySlides fade-slides" style="display:block">
+            <img src="{{ url_for('static', filename='assets/pic2.png') }}">
+        </div>
+        <div class="mySlides fade-slides" style="display:block">
+            <img src="{{ url_for('static', filename='assets/pic3.png') }}">
+        </div>
+        <div class="mySlides fade-slides" style="display:block">
+            <img src="{{ url_for('static', filename='assets/pic4.png') }}">
+        </div>
+        <div class="mySlides fade-slides" style="display:block">
+            <img src="{{ url_for('static', filename='assets/pic5.png') }}">
+        </div>
+
+
+        <a class="prev" onclick="plusslides(-1)">&#10094</a>
+        <a class="next" onclick="plusslides(1)">&#10095</a>
+    </div>
+
+
+<h3 class="judul">🛒 App Store</h3>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ product.image }}"
+                    class="card-img-top p-3"
+                    style="height:200px; object-fit:contain;">
+
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-title text-truncate">
+                    {{ product.title }}
+                </h6>
+
+                <p class="text-success fw-semibold">
+                    $ {{ product.price }}
+                </p>
+                <a href="/product/{{ product.id }}"
+                    class="btn btn-sm btn-outline-dark w-100 mt-auto custom-btn">
+                    Detail
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+<script>
+document.querySelectorAll('.favorite-btn').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.preventDefault(); // cegah link navigasi
+        const id = this.dataset.id;
+        fetch(`/toggle-favorite/${id}`, {method:'GET', credentials:'same-origin'})
+        .then(res => res.json())
+        .then(data => {
+            if(data.success){
+                this.classList.toggle('active');
+                window.location.href = '/favorites'; // redirect ke favorites
+            }
+        });
+    });
+});
+
+</script>
+
+</div>
+{% endblock %}

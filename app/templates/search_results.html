@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <h4 class="mb-4">
+        Search results for "<strong>{{ query }}</strong>"
+    </h4>
+
+    {% if products %}
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ product.image }}" class="card-img-top" style="height:180px; object-fit:contain">
+                <div class="card-body">
+                    <h6 class="card-title">{{ product.title }}</h6>
+                    <p class="fw-bold">${{ product.price }}</p>
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-sm btn-primary">
+                    View
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+    {% else %}
+        <div class="alert alert-warning">
+            No products found.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
